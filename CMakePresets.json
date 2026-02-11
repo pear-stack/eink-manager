@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+      }
+    },
+    {
+      "name": "x64-linux",
+      "displayName": "x64 Linux (Host)",
+      "description": "Build for the host machine (PC)",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/x64",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      }
+    },
+    {
+      "name": "arm64-linux",
+      "displayName": "ARM64 Linux (rpiZero2W)",
+      "description": "Cross-compile for rpiZero2W",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build/arm64",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "arm64-linux"
+      }
+    }
+  ]
+}
