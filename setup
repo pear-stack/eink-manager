@@ -1,6 +1,6 @@
 #!/bin/bash
 
-git clone https://github.com/microsoft/vcpkg.git
+git clone https://github.com/pear-stack/vcpkg.git
 
 pushd vcpkg && ./bootstrap-vcpkg.sh
 export VCPKG_ROOT="$(pwd)"

@@ -1,12 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "configurePresets": [
     {
       "name": "base",
       "hidden": true,
       "generator": "Ninja",
       "cacheVariables": {
-        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
@@ -16,7 +17,9 @@
       "inherits": "base",
       "binaryDir": "${sourceDir}/build/x64",
       "cacheVariables": {
-        "VCPKG_TARGET_TRIPLET": "x64-linux"
+        "VCPKG_TARGET_TRIPLET": "x64-linux",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTING": "ON"
       }
     },
     {
@@ -27,7 +30,44 @@
       "binaryDir": "${sourceDir}/build/arm64",
       "cacheVariables": {
         "VCPKG_TARGET_TRIPLET": "arm64-linux",
+        "CMAKE_SYSTEM_NAME": "Linux",
+        "CMAKE_SYSTEM_PROCESSOR": "aarch64",
+        "CMAKE_CROSSCOMPILING_EMULATOR": "qemu-aarch64-static",
         "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/aarch64-linux-toolchain.cmake"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-x64",
+      "configurePreset": "x64-linux"
+    },
+    {
+      "name": "build-arm64",
+      "configurePreset": "arm64-linux"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-x64",
+      "configurePreset": "x64-linux",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": true
+      }
+    },
+    {
+      "name": "test-arm64",
+      "configurePreset": "arm64-linux",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": true
       }
     }
   ]
