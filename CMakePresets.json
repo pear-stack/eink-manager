@@ -26,7 +26,8 @@
       "inherits": "base",
       "binaryDir": "${sourceDir}/build/arm64",
       "cacheVariables": {
-        "VCPKG_TARGET_TRIPLET": "arm64-linux"
+        "VCPKG_TARGET_TRIPLET": "arm64-linux",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/aarch64-linux-toolchain.cmake"
       }
     }
   ]
