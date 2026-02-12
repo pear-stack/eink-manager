@@ -1,2 +1,2 @@
-devpod-cli up . --provider ssh --dotfiles https://github.com/pear-stack/dotfiles.git --ide none                                                                                                                                                                                                                                    18:03:02  0
+devpod-cli status . || devpod-cli up . --provider docker --dotfiles https://github.com/pear-stack/dotfiles.git --ide none
 devpod-cli ssh .
